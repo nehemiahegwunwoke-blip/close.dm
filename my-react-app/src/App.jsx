@@ -321,7 +321,7 @@ function InboxDashboard({ user, onLogout }) {
                 onChange={(e) => setReplyText(e.target.value)}
                 aria-label="Reply text"
               />
-              <button type="button" className="btn-send" onClick={handleSendReply}>
+              <button type="button" className="btn-send" onClick={handleSendReply} aria-label="Send reply">
                 Send Reply
               </button>
             </div>

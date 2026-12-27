@@ -240,6 +240,89 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar-left {
+    width: 100%;
+  }
+
+  .platform-filters {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+  }
+
+  .btn-logout {
+    margin-left: auto;
+  }
+
+  .workspace-grid {
+    margin: 12px auto;
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .incoming-bubble,
+  .outgoing-bubble {
+    max-width: 92%;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .platform-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-logout {
+    width: 100%;
+  }
+
+  .panel-header {
+    flex-direction: column;
+  }
+
+  .tone-options {
+    grid-template-columns: 1fr;
+  }
+
+  .tone-btn {
+    min-height: 44px;
+  }
+
+  .reply-composer textarea {
+    min-height: 120px;
+  }
+
+  .btn-send {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .incoming-bubble,
+  .outgoing-bubble {
+    max-width: 100%;
+  }
+}
+
 .panel {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -429,9 +512,68 @@ body {
   margin-bottom: 8px;
   color: #334155;
 }
-.btn-send{
-font-size: 1.1rem;
-color: #047857;
+.reply-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tone-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reply-composer textarea {
+  width: 100%;
+  min-height: 104px;
+  resize: vertical;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.reply-composer textarea:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.btn-send {
+  align-self: flex-end;
+  min-width: 132px;
+  min-height: 44px;
+  border: 1px solid #047857;
+  border-radius: 8px;
+  background: #047857;
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(4, 120, 87, 0.16);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.btn-send:hover {
+  background: #065f46;
+  border-color: #065f46;
+  box-shadow: 0 6px 14px rgba(4, 120, 87, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-send:active {
+  transform: translateY(0);
+}
+
+.btn-send:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.28);
+  outline-offset: 2px;
 }
 
 .tone-buttons {
