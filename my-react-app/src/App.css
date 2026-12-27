@@ -530,12 +530,19 @@ body {
   width: 100%;
   min-height: 104px;
   resize: vertical;
+  background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 12px;
   font-size: 14px;
   line-height: 1.5;
-  color: #1e293b;
+  color: #0f172a;
+  caret-color: #047857;
+}
+
+.reply-composer textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
 }
 
 .reply-composer textarea:focus {
