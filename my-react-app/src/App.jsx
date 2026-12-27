@@ -184,6 +184,8 @@ function InboxDashboard({ user, onLogout }) {
   const [tone, setTone] = useState('Friendly');
   const [replyText, setReplyText] = useState(INITIAL_MESSAGES[0].drafts.Friendly);
   const [filterPlatform, setFilterPlatform] = useState('All');
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const [insightsOpen, setInsightsOpen] = useState(false);
 
   const activeMsg = messages.find((m) => m.id === selectedId) || messages[0];
 
@@ -210,9 +212,29 @@ function InboxDashboard({ user, onLogout }) {
       : messages.filter((m) => m.platform === filterPlatform);
 
   return (
-    <div className="app-container">
+    <div className={`app-container${inboxOpen ? ' drawer-open' : ''}`}>
       {/* Top Navbar */}
       <header className="topbar">
+        <div className="mobile-topbar">
+          <button
+            type="button"
+            className="mobile-menu-button"
+            onClick={() => setInboxOpen(true)}
+            aria-label="Open inbox"
+            aria-expanded={inboxOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+          <div className="mobile-brand">
+            <div className="logo-badge">AI</div>
+            <span className="brand-title">OmniReply</span>
+          </div>
+          <button type="button" onClick={onLogout} className="mobile-logout">
+            Log Out
+          </button>
+        </div>
         <div className="topbar-left">
           <div className="logo-badge">AI</div>
           <div>
@@ -239,19 +261,50 @@ function InboxDashboard({ user, onLogout }) {
         </button>
       </header>
 
+      <button
+        type="button"
+        className={`mobile-drawer-backdrop${inboxOpen ? ' is-visible' : ''}`}
+        onClick={() => setInboxOpen(false)}
+        aria-label="Close inbox"
+        tabIndex={inboxOpen ? 0 : -1}
+      />
+
       {/* Main 3-Column Layout */}
       <main className="workspace-grid">
         {/* COLUMN 1: All Social Media DMs */}
-        <section className="panel">
+        <section className={`panel inbox-panel${inboxOpen ? ' is-open' : ''}`}>
           <div className="panel-header">
             <h2>Unified Inbox ({filteredMessages.length})</h2>
+            <button
+              type="button"
+              className="mobile-drawer-close"
+              onClick={() => setInboxOpen(false)}
+              aria-label="Close inbox"
+            >
+              ×
+            </button>
+          </div>
+
+          <div className="mobile-platform-filters" aria-label="Filter messages by platform">
+            {['All', 'WhatsApp', 'Instagram', 'X (Twitter)'].map((plat) => (
+              <button
+                key={plat}
+                onClick={() => setFilterPlatform(plat)}
+                className={filterPlatform === plat ? 'filter-btn active' : 'filter-btn'}
+              >
+                {plat}
+              </button>
+            ))}
           </div>
 
           <div className="message-list">
             {filteredMessages.map((msg) => (
               <div
                 key={msg.id}
-                onClick={() => handleSelectMessage(msg)}
+                onClick={() => {
+                  handleSelectMessage(msg);
+                  setInboxOpen(false);
+                }}
                 className={
                   msg.id === activeMsg.id ? 'message-card active' : 'message-card'
                 }
@@ -279,7 +332,7 @@ function InboxDashboard({ user, onLogout }) {
         </section>
 
         {/* COLUMN 2: Active Conversation Thread */}
-        <section className="panel">
+        <section className="panel conversation-panel">
           <div className="panel-header">
             <h2>{activeMsg.sender}</h2>
             <span className="subtitle">
@@ -329,9 +382,17 @@ function InboxDashboard({ user, onLogout }) {
         </section>
 
         {/* COLUMN 3: AI Analysis */}
-        <section className="panel">
+        <section className={`panel insight-panel${insightsOpen ? ' is-open' : ''}`}>
           <div className="panel-header">
             <h2>AI Insight</h2>
+            <button
+              type="button"
+              className="mobile-insight-toggle"
+              onClick={() => setInsightsOpen((open) => !open)}
+              aria-expanded={insightsOpen}
+            >
+              {insightsOpen ? 'Hide' : 'Show'}
+            </button>
           </div>
           <div className="insight-card">
             <span className="insight-tag">{activeMsg.tag}</span>
